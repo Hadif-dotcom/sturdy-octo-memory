@@ -1,0 +1,25 @@
+{
+  "name": "w3.5-activity-08-caching",
+  "version": "1.0.0",
+  "description": "Local Storage and Caching Implementation - W3.5 Activity 8",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8002",
+    "start": "python3 -m http.server 8002"
+  },
+  "dependencies": {
+    "localforage": "^1.10.0"
+  },
+  "keywords": [
+    "caching",
+    "local-storage",
+    "performance",
+    "data-persistence",
+    "api-optimization"
+  ],
+  "author": "Telebort Education",
+  "license": "MIT",
+  "stackblitz": {
+    "startCommand": "npm run dev"
+  }
+}

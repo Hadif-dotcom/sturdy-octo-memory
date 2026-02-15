@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Local Storage and Caching - W3.5 Activity 8</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💾 Smart Caching System</h1>
+            <p>Optimizing API performance with local storage and intelligent caching</p>
+            <div id="statusMessage" class="status-indicator" style="margin: 10px 0; padding: 10px; border-radius: 4px; display: none;"></div>
+        </header>
+
+        <div class="cache-controls">
+            <div class="control-group">
+                <button id="loadFreshData" class="btn btn-primary">🔄 Load Fresh Data</button>
+                <button id="loadCachedData" class="btn btn-secondary">📦 Load from Cache</button>
+                <button id="clearCache" class="btn btn-danger">🗑️ Clear Cache</button>
+            </div>
+
+            <div class="cache-settings">
+                <label for="cacheExpiry">Cache TTL (minutes):</label>
+                <input type="number" id="cacheExpiry" value="5" min="1" max="60">
+                <button id="applyCacheSettings" class="btn btn-accent">Apply Settings</button>
+            </div>
+        </div>
+
+        <div class="status-dashboard">
+            <div class="status-card">
+                <h3>📊 Cache Status</h3>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="label">Cache Hits:</span>
+                        <span id="cacheHits" class="value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Cache Misses:</span>
+                        <span id="cacheMisses" class="value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Hit Rate:</span>
+                        <span id="hitRate" class="value">0%</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Storage Used:</span>
+                        <span id="storageUsed" class="value">0 KB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <h3>⏱️ Performance Metrics</h3>
+                <div class="performance-grid">
+                    <div class="metric">
+                        <span class="metric-label">Last Request:</span>
+                        <span id="lastRequestTime" class="metric-value">-</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Data Source:</span>
+                        <span id="dataSource" class="metric-value">None</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Cache Expiry:</span>
+                        <span id="cacheExpiryDisplay" class="metric-value">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-sections">
+            <!-- User Data Section -->
+            <div class="data-section">
+                <div class="section-header">
+                    <h3>👤 User Data</h3>
+                    <button class="btn-small" onclick="cacheManager.loadUserData()">Load Users</button>
+                </div>
+                <div class="cache-indicator" id="userCacheIndicator">
+                    <span class="cache-status">No Data</span>
+                    <span class="cache-timestamp">-</span>
+                </div>
+                <div class="data-content" id="userData">
+                    <p class="placeholder">Click "Load Users" to fetch user data...</p>
+                </div>
+            </div>
+
+            <!-- Product Data Section -->
+            <div class="data-section">
+                <div class="section-header">
+                    <h3>📱 Product Data</h3>
+                    <button class="btn-small" onclick="cacheManager.loadProductData()">Load Products</button>
+                </div>
+                <div class="cache-indicator" id="productCacheIndicator">
+                    <span class="cache-status">No Data</span>
+                    <span class="cache-timestamp">-</span>
+                </div>
+                <div class="data-content" id="productData">
+                    <p class="placeholder">Click "Load Products" to fetch product data...</p>
+                </div>
+            </div>
+
+            <!-- Analytics Data Section -->
+            <div class="data-section">
+                <div class="section-header">
+                    <h3>📈 Analytics Data</h3>
+                    <button class="btn-small" onclick="cacheManager.loadAnalyticsData()">Load Analytics</button>
+                </div>
+                <div class="cache-indicator" id="analyticsCacheIndicator">
+                    <span class="cache-status">No Data</span>
+                    <span class="cache-timestamp">-</span>
+                </div>
+                <div class="data-content" id="analyticsData">
+                    <p class="placeholder">Click "Load Analytics" to fetch analytics data...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cache-visualization">
+            <h3>🔍 Cache Inspection</h3>
+            <div class="cache-keys">
+                <h4>Cached Keys:</h4>
+                <div id="cacheKeysList" class="keys-list">
+                    No cached data available
+                </div>
+            </div>
+
+            <div class="cache-details">
+                <h4>Cache Details:</h4>
+                <pre id="cacheDetailsJson">Select a cache key to view details...</pre>
+            </div>
+        </div>
+
+        <!-- Pokemon Search Section -->
+        <div class="data-section">
+            <div class="section-header">
+                <h3>🔍 Pokemon Search</h3>
+            </div>
+            <div class="search-container">
+                <input type="text" id="pokemonSearch" placeholder="Enter Pokemon name..." class="search-input">
+                <button onclick="cacheManager.fetchPokemonData(document.getElementById('pokemonSearch').value)" class="btn">
+                    Search Pokemon
+                </button>
+            </div>
+            <div id="dataStatus" class="status-indicator">Enter a Pokemon name to begin</div>
+            <div id="pokemonDisplay" class="pokemon-display">
+                <p class="placeholder">Search for a Pokemon to see its details here...</p>
+            </div>
+        </div>
+
+        <div class="learning-notes">
+            <h3>📝 Caching Strategy Notes</h3>
+            <div class="notes-grid">
+                <div class="note-card">
+                    <h4>Cache-First Strategy</h4>
+                    <p>Check cache first, fallback to network if miss or expired</p>
+                </div>
+                <div class="note-card">
+                    <h4>TTL (Time To Live)</h4>
+                    <p>Automatic expiration prevents stale data issues</p>
+                </div>
+                <div class="note-card">
+                    <h4>Storage Optimization</h4>
+                    <p>Compress data and manage storage quotas effectively</p>
+                </div>
+                <div class="note-card">
+                    <h4>Cache Invalidation</h4>
+                    <p>Smart invalidation strategies for data consistency</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js?v=20260208-1510"></script>
+</body>
+</html>
